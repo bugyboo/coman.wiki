@@ -76,3 +76,31 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 }
 
 ```
+
+# Example 3
+_coman man col api-local 'http://localhost:3000'_
+
+_coman man endpoint api-local users '/users' -H 'content-type: application/json'_
+```rust
+use std::time::Duration;
+
+use coman::{CollectionManager, HttpClient};
+use serde::{Deserialize};
+
+#[tokio::main]
+async fn main() -> Result<(), Box<dyn std::error::Error>> {
+
+    // Create a collection manager with a custom file path
+    let manager = CollectionManager::default();
+
+    // Add a new collection
+    manager.add_collection("api-local", "http://localhost:3000", vec![("content-type".to_owned(), "application/json".to_owned())])?;
+
+    let response = HttpClient::new()
+        .execute_endpoint(&manager, "api-local", "get-users")
+        .await?;
+
+    println!("Response: {}", response.body);
+}
+
+```
