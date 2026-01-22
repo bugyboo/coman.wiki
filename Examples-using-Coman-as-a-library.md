@@ -96,6 +96,16 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     // Add a new collection
     manager.add_collection("api-local", "http://localhost:3000", vec![("content-type".to_owned(), "application/json".to_owned())])?;
 
+    // Add an endpoint to the collection
+    manager.add_endpoint(
+        "api-local",
+        "get-users",
+        "/users",
+        Method::Get,
+        vec![("Authorization".to_string(), "Bearer token".to_string())],
+        None,
+    )?;
+
     let response = HttpClient::new()
         .execute_endpoint(&manager, "api-local", "get-users")
         .await?;
